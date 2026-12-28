@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+coverage/
+.DS_Store
+reports/latest/*.json
+reports/latest/*.log
+reports/command-desk-inbox.jsonl
+teams/*/reports/*.log
+teams/*/reports/*.json
+.runtime/
+teams/*/info
+teams/*/warn

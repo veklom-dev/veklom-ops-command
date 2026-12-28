@@ -1,0 +1,286 @@
+# ============================================================
+# VEKLOM CORPORATE REPOSITORY MANIFEST
+# Standard: VGS-004
+# Schema Version: 1.0.0-draft
+#
+# IMPORTANT:
+#   This manifest is descriptive, not an authorization token.
+#   It must never contain credentials or confidential IP.
+# ============================================================
+
+schema:
+  id: "VGS-004"
+  version: "1.0.0-draft"
+  manifest_type: "corporate-product"
+  visibility: "public"
+  validation_status: "PENDING"
+  last_reviewed: "2026-12-28"
+
+organization:
+  legal_name: "Veklom Inc."
+  brand_name: "VEKLOM"
+  jurisdiction: "CA"
+  province: "ON"
+  governing_statute: "Canada Business Corporations Act"
+  incorporation:
+    status: "REPORTED"
+    corporation_number: null
+    verification_status: "PENDING"
+    evidence_reference: null
+  website: "https://veklom.com"
+  tagline: "Where Cloud Meets Its Private Side."
+  government_affiliation:
+    claimed: false
+    endorsement_claimed: false
+
+product:
+  id: "VKLM-OPS-COMMAND-001"
+  name: "Ops Command by Veklom"
+  slug: "ops-command-by-veklom"
+  division: "Capability OS & Operations Control Plane"
+  category: "AI Governance & Operations Control Plane"
+  summary: "Standalone cross-repository operating control plane and unified session bridge for VEKLOM."
+  version: "0.2.0"
+  development_status: "EXPERIMENTAL"
+  commercial_status: "RESEARCH"
+  canonical_url: "https://ops.veklom.com"
+  documentation_url: null
+  audiences:
+    - "DEVELOPERS"
+    - "ENTERPRISE_EVALUATORS"
+  intended_use_cases:
+    - "Unified Studio -> Authority -> Command session inspection (VEKLOM-UNIFIED-SESSION-001)"
+    - "Ed25519 device-bound approval gating"
+    - "Core Backend 4 health monitoring"
+  excluded_use_cases:
+    - "Production certification claims without independent audit"
+    - "Unauthenticated public exposure of authority endpoints"
+
+repository:
+  id: "VKLM-REPO-OPS-COMMAND-001"
+  name: "veklom-ops-command"
+  url: "https://github.com/veklom-dev/veklom-ops-command"
+  classification: "SOURCE"
+  visibility: "PUBLIC"
+  implementation_access: "PUBLIC"
+  source_code_included: true
+  binaries_included: false
+  default_branch: "main"
+  documentation:
+    readme: "README.md"
+    architecture: "CURRENT_ARCHITECTURE_LOCK.md"
+    limitations: null
+    reproducibility: null
+    evidence_register: null
+
+capabilities:
+  registry: "capabilities.json"
+  entries:
+    - id: "VKLM-CAP-001"
+      name: "Unified Session Bridge (VEKLOM-UNIFIED-SESSION-001)"
+      description: "Live Vite proxy and operator UI connecting veklom-ops-command (:8500) to agent-in-a-box /api/unified/* (:8450)."
+      status: "IMPLEMENTED"
+      evidence_ids: []
+      supported_versions: ["0.2.0"]
+      supported_environments: ["Windows 11 + Node.js >= 22"]
+      falsification_condition: "GET /api/unified/sessions via :8500 fails to return schema veklom.unified.session.list.v1 or mutates state when HTTP 423 E-Stop is active."
+      last_verified: "2026-12-27"
+    - id: "VKLM-CAP-002"
+      name: "Veklom Gate Approver (WebCrypto Ed25519)"
+      description: "Device-bound non-extractable Ed25519 signing keys in IndexedDB with 1.1s hold-to-approve single-use tokens."
+      status: "IMPLEMENTED"
+      evidence_ids: []
+      supported_versions: ["0.2.0"]
+      supported_environments: ["Modern Chromium / Firefox WebCrypto"]
+      falsification_condition: "Approval token can be replayed or key material is extractable from IndexedDB."
+      last_verified: null
+    - id: "VKLM-CAP-003"
+      name: "Capability OS Continuum Explorer"
+      description: "Interactive explorer for VEKLOM_CONTINUUM_MANIFEST.json invariants and proof programs."
+      status: "IMPLEMENTED"
+      evidence_ids: []
+      supported_versions: ["0.2.0"]
+      supported_environments: ["Browser SPA"]
+      falsification_condition: "Displayed invariants diverge from continuum/VEKLOM_CONTINUUM_MANIFEST.json."
+      last_verified: null
+
+limitations:
+  registry: "limitations.json"
+  entries:
+    - id: "VKLM-LIM-001"
+      description: "Public DNS CNAME records for ops.veklom.com and studio.veklom.com require Cloudflare Dashboard confirmation or cert.pem."
+      impact: "External visitors cannot resolve ops.veklom.com until DNS CNAMEs are active."
+      mitigation: "Use local loopback http://127.0.0.1:8500/#unified until DNS is configured."
+      status: "OPEN"
+      last_reviewed: "2026-12-28"
+    - id: "VKLM-LIM-002"
+      description: "Production build emits a warning for eval() inside AntigravityDesktopIde.tsx and a >500 kB main chunk."
+      impact: "Security lint warning and larger initial JS download."
+      mitigation: "Scheduled for removal and dynamic import code-splitting."
+      status: "OPEN"
+      last_reviewed: "2026-12-28"
+
+verification:
+  overall_status: "PENDING"
+  reproducibility:
+    documented: true
+    independently_reproduced: false
+    instructions: "README.md#09-reproducibility--evidence"
+  evidence_registry: "evidence.json"
+  evidence: []
+  ci:
+    provider: null
+    workflow_reference: null
+    last_successful_run: null
+
+security:
+  policy: "SECURITY.md"
+  threat_model: null
+  vulnerability_reporting:
+    method: "PRIVATE_DISCLOSURE"
+    contact_url: null
+  controls:
+    authentication_documented: false
+    authorization_documented: true
+    audit_logging_documented: true
+    dependency_review_enabled: false
+    secret_scanning_enabled: false
+  certifications:
+    claimed: []
+
+privacy:
+  policy_url: null
+  personal_data_processed: false
+  data_residency_claimed: false
+  storage_regions: []
+  retention_policy_documented: false
+  deletion_policy_documented: false
+  regulatory_references:
+    - framework: "PIPEDA"
+      status: "DESIGN_CONSIDERATION"
+    - framework: "Quebec Law 25"
+      status: "DESIGN_CONSIDERATION"
+  compliance_certification_claimed: false
+
+intellectual_property:
+  portfolio_classification: "VEKLOM_TECHNOLOGY_PORTFOLIO"
+  ownership_status: "PENDING_VERIFICATION"
+  chain_of_title:
+    verified: false
+    confidential_record_reference: null
+  patents:
+    status: "NOT_DECLARED"
+    public_references: []
+  trademarks:
+    registration_claimed: false
+    public_references: []
+  third_party_rights:
+    reviewed: false
+    notices_file: "NOTICE.md"
+  disclosure:
+    public_summary_allowed: true
+    confidential_material_included: false
+
+licensing:
+  license_status: "PENDING_REVIEW"
+  license_identifier: null
+  license_file: "LICENSE"
+  open_source: null
+  commercial_license_available: null
+  commercial_contact_url: null
+  third_party_notices: "NOTICE.md"
+  rights_granted_by_manifest: false
+
+commercial:
+  availability: "RESEARCH"
+  intended_markets:
+    - "Enterprise AI Governance"
+    - "Regulated Canadian Organizations"
+  commercial_use_cases: []
+  evaluation_program:
+    available: false
+    application_url: null
+  partnerships:
+    inquiries_accepted: false
+    contact_url: null
+  procurement:
+    documentation_available: false
+    contact_url: null
+  machine_to_machine:
+    discovery_enabled: true
+    transactions_enabled: false
+    public_catalog_url: null
+    authorized_api_url: null
+    authentication_required: true
+    execution_authority_granted: false
+
+discovery:
+  canonical_name: "VEKLOM Ops Command"
+  canonical_description: "Standalone cross-repository operating control plane and unified session bridge for VEKLOM's Capability OS continuum."
+  keywords:
+    - "veklom"
+    - "control-plane"
+    - "ai-governance"
+    - "capability-os"
+    - "unified-session"
+  technical_categories:
+    - "Developer Tools"
+    - "Security & Governance"
+  authoritative_sources:
+    - "https://veklom.com"
+  structured_data:
+    schema_org_type: "SoftwareApplication"
+    published: false
+    url: null
+  ai_discovery:
+    public_metadata_available: true
+    automated_retrieval_permitted: true
+    recommendation_priority_claimed: false
+    ranking_guaranteed: false
+  indexing:
+    search_console_verified: false
+    canonical_page_indexed: null
+
+governance:
+  corporate_standard: "VGS-004"
+  compliance_level: "DRAFT"
+  repository_owner: null
+  technical_maintainer: null
+  release_authority: null
+  approvals:
+    technical: "PENDING"
+    security: "PENDING"
+    legal: "PENDING"
+    corporate: "PENDING"
+
+legal:
+  incorporation_disclaimer: >
+    Federal incorporation under the Canada Business
+    Corporations Act does not constitute Government
+    of Canada endorsement, regulatory certification,
+    patent protection, trademark registration,
+    automatic intellectual property assignment,
+    or a guarantee of technical or commercial
+    performance.
+  government_endorsement_claimed: false
+  regulatory_certification_claimed: false
+  legal_advice_provided: false
+  copyright:
+    year: 2026
+    verified_rights_holder: null
+    notice: "Copyright ownership pending verification."
+  applicable_license: "LICENSE"
+  disclaimer_review_status: "PENDING_COUNSEL_REVIEW"
+
+manifest:
+  version: "1.0.0-draft"
+  generated_at: "2026-12-28"
+  updated_at: "2026-12-28"
+  source_of_truth: "CORPORATE_REGISTRY"
+  approved_for_publication: false
+  validation:
+    schema_passed: false
+    links_passed: false
+    claims_passed: false
+    ip_review_passed: false
+    security_review_passed: false
