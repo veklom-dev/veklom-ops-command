@@ -548,13 +548,7 @@ export function AntigravityDesktopIde() {
     }
 
     if (cmd === 'eval') {
-      const expr = parts.slice(1).join(' ');
-      try {
-        const evaluated = String(eval(expr));
-        setTerminalOutput(prev => [...prev, `=> ${evaluated}`]);
-      } catch (err: any) {
-        setTerminalOutput(prev => [...prev, `EvalError: ${err.message}`]);
-      }
+      setTerminalOutput(prev => [...prev, 'EvalError: dynamic eval() is disabled under VEKLOM zero-eval security policy (VGS-004).']);
       return;
     }
 
