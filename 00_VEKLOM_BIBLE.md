@@ -179,7 +179,7 @@ Private operational detail; do not copy this section into public documentation.
 |---|---|
 | Coolify | `v4.1.2` |
 | Coolify server name | `localhost` |
-| Host | `5.78.135.11` |
+| Host | `<PRIVATE_OPS_HOST_IP>` |
 | OS | Ubuntu `22.04.5 LTS` |
 | Architecture | `x86_64` |
 | Kernel | `5.15.0-177-generic` |
