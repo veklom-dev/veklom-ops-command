@@ -63,6 +63,15 @@ export const UnifiedSessionView: React.FC<UnifiedSessionViewProps> = ({ onOpenRe
   const [paramValue, setParamValue] = useState<number>(4);
 
   const fetchSessions = useCallback(async () => {
+    const isLocal =
+      typeof window !== 'undefined' &&
+      (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+    if (!isLocal) {
+      setConnected(false);
+      setLoading(false);
+      setErrorMsg('Static showcase mode — start agent-in-a-box backend on http://127.0.0.1:8450 for live unified sessions.');
+      return;
+    }
     setLoading(true);
     try {
       const res = await fetch('/api/unified/sessions', { cache: 'no-store' });

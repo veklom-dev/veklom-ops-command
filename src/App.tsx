@@ -11,6 +11,7 @@ import { ContinuumView } from './components/ContinuumView';
 import { UnifiedSessionView } from './components/UnifiedSessionView';
 import { Header, NavTab } from './components/Header';
 import { ReportModal } from './components/ReportModal';
+import { OpsEcosystemLanding } from './components/OpsEcosystemLanding';
 import {
   initialCoreBackend4,
   initialCapabilities,
@@ -22,7 +23,7 @@ import {
 } from './data/initialData';
 import { CommandMessage, GateApprovalRequest, ToolboxMeeting } from './types';
 
-export function App() {
+export function OpsConsoleWorkspace({ onBackToEcosystem }: { onBackToEcosystem?: () => void }) {
   const [activeTab, setActiveTab] = useState<NavTab>('antigravity_ide');
   const [activeMission, setActiveMission] = useState<ToolboxMeeting>(initialToolboxMeetings[0]);
 
@@ -133,8 +134,16 @@ export function App() {
       <div className="relative w-screen h-screen overflow-hidden">
         <AntigravityDesktopIde />
         
-        {/* Discreet bottom-left toggle to access Command Ops Cockpit if desired */}
-        <div className="fixed bottom-2 left-2 z-30">
+        {/* Discreet bottom-left toggle to access Command Ops Cockpit or Ecosystem */}
+        <div className="fixed bottom-2 left-2 z-30 flex items-center gap-2">
+          {onBackToEcosystem && (
+            <button
+              onClick={onBackToEcosystem}
+              className="px-2 py-1 bg-[#0B1219] border border-[#1E3345] text-[10px] font-mono text-[#22D3EE] hover:border-[#22D3EE] rounded shadow-lg cursor-pointer"
+            >
+              ← Ecosystem
+            </button>
+          )}
           <button
             onClick={() => setActiveTab('cockpit')}
             className="opacity-20 hover:opacity-100 transition-opacity px-2 py-1 bg-[#1a1e26] border border-[#2d3545] text-[10px] font-mono text-[#8b949e] hover:text-[#66e3c4] rounded shadow-lg"
@@ -150,6 +159,18 @@ export function App() {
   // Secondary/Admin View: Full Ops Command Cockpit and Continuum
   return (
     <div className="min-h-screen flex flex-col bg-[#0b0e13]">
+      {onBackToEcosystem && (
+        <div className="bg-[#0B1219] border-b border-[#1E3345] px-4 py-1.5 flex items-center justify-between text-xs font-mono">
+          <span className="text-[#94A3B8]">VEKLOM OPS COMMAND · PUBLIC SHOWCASE</span>
+          <button
+            type="button"
+            onClick={onBackToEcosystem}
+            className="px-2.5 py-0.5 border border-[#1E3345] hover:border-[#22D3EE] text-[#22D3EE] rounded cursor-pointer"
+          >
+            ← Ecosystem Landing
+          </button>
+        </div>
+      )}
       <Header
         activeTab={activeTab}
         setActiveTab={setActiveTab}
@@ -228,6 +249,14 @@ export function App() {
       />
     </div>
   );
+}
+
+export function App() {
+  const [showConsole, setShowConsole] = useState(false);
+  if (showConsole) {
+    return <OpsConsoleWorkspace onBackToEcosystem={() => setShowConsole(false)} />;
+  }
+  return <OpsEcosystemLanding onOpenShowcase={() => setShowConsole(true)} />;
 }
 
 export default App;
